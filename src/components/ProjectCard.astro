@@ -15,7 +15,7 @@ const {
 	target
 } = Astro.props
 const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/*.{jpeg,jpg,png,gif}')
-if (!images[imagePath])
+if (imagePath && !images[imagePath])
 	throw new Error(`"${imagePath}" does not exist in glob: "src/assets/*.{jpeg,jpg,png,gif}"`)
 ---
 
@@ -28,12 +28,12 @@ if (!images[imagePath])
 	href={href}
 	target={target}
 >
-	<Image
+	{imagePath ? <Image
 		src={images[imagePath]()}
 		alt={altText}
 		class='aspect-square sm:aspect-auto w-full rounded-2xl rounded-bl-none rounded-br-none object-cover sm:h-48'
 		loading='eager'
-	/>
+	/> : <div class='flex aspect-square w-full items-center justify-center rounded-t-2xl bg-muted px-3 text-center text-lg font-medium sm:aspect-auto sm:h-48' aria-hidden='true'>{heading}</div>}
 	<div class='flex flex-col gap-y-0.5 px-3 py-3 sm:px-5 sm:py-4'>
 		<h1 class='text-base font-medium sm:text-lg'>{heading}</h1>
 		<h2 class='text-sm text-muted-foreground sm:text-base'>
