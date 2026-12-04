@@ -14,7 +14,11 @@ const {
 	altText,
 	target
 } = Astro.props
+const thumbnailIds: Record<string, string> = { 'Hit Flow': 'hit-flow', MD2D: 'md2d', 'Smoke Atlas': 'smoke-atlas', 'PAD Atras': 'pad-atras', 'ライカ / Raika': 'raika', Memorio: 'memorio', 'Web Pattern Lab': 'web-pattern-lab' }
+const thumbnailId = thumbnailIds[heading.replace(/（開発中）| \(in development\)/g, '')]
 const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/*.{jpeg,jpg,png,gif}')
+const generatedPath = thumbnailId ? `/src/assets/project-${thumbnailId}.jpg` : undefined
+const resolvedImagePath = imagePath || (generatedPath && images[generatedPath] ? generatedPath : undefined)
 if (imagePath && !images[imagePath])
 	throw new Error(`"${imagePath}" does not exist in glob: "src/assets/*.{jpeg,jpg,png,gif}"`)
 ---
@@ -28,8 +32,8 @@ if (imagePath && !images[imagePath])
 	href={href}
 	target={target}
 >
-	{imagePath ? <Image
-		src={images[imagePath]()}
+	{resolvedImagePath ? <Image
+		src={images[resolvedImagePath]()}
 		alt={altText}
 		class='aspect-square sm:aspect-auto w-full rounded-2xl rounded-bl-none rounded-br-none object-cover sm:h-48'
 		loading='eager'
