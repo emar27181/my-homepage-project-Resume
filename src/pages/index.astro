@@ -3,7 +3,7 @@ import PageLayout from '../layouts/BaseLayout.astro'
 import { portfolioIdentity } from '../site.config'
 import Section from '../components/Section.astro'
 import Card from '../components/Card.astro'
-import ProjectCard from '../components/ProjectCard.astro'
+import ProjectList from '../components/ProjectList.astro'
 //import Label from '../components/Label.astro'
 import SkillLayout from '../components/SkillLayout.astro'
 import '../styles/app.css'
@@ -75,7 +75,7 @@ const seoDescription = `${portfolioIdentity.displayName}（${portfolioIdentity.n
 				からご覧いただけます。
 				<br />
 				<span class='text-xs text-muted-foreground/60'
-					>最終更新: 2026年9月9日 / このサイトは <a
+					>最終更新: 2026年12月4日 / このサイトは <a
 						class='underline transition-colors hover:text-muted-foreground'
 						href='https://claude.ai/code'
 						target='_blank'
@@ -114,174 +114,7 @@ const seoDescription = `${portfolioIdentity.displayName}（${portfolioIdentity.n
 		</Section>
 
 		<Section title='制作物' id='projects'>
-			<div class='grid grid-cols-2 gap-2 sm:gap-3'>
-				<ProjectCard
-					href='https://emar27181-gallery-portfolio.netlify.app/'
-					heading='ギャラリーポートフォリオ'
-					subheading='制作したイラストや動画などをグリッド上に展示しています．'
-					imagePath='/src/assets/gallery-portfolio.png'
-					altText='Example'
-					class='w-full'
-					target='_blank'
-				/>
-
-				<ProjectCard
-					href='https://emar27181-portfolio.netlify.app/'
-					heading='ポートフォリオ(このサイト)'
-					subheading='経歴などをまとめたポートフォリオサイトです．'
-					altText='Example'
-					imagePath='/src/assets/portfolio.png'
-					class='w-full'
-					target='_blank'
-				/>
-
-				<ProjectCard
-					href='https://flex-railway-map.netlify.app/'
-					heading='Flex Railway Map'
-					subheading='Flex Railway Map は、情報が多すぎる路線図を必要な路線だけに絞って見やすく表示できるサービスです。'
-					subheadingShort='路線図を必要な路線だけに絞って見やすく表示できるサービスです．'
-					imagePath='/src/assets/flex-rail-map.png'
-					altText='Flex Railway Map'
-					class='w-full'
-					target='_blank'
-				/>
-
-				<ProjectCard
-					href='https://nodoame27181.netlify.app/'
-					heading='ゲーム用ポートフォリオ'
-					subheading='ゲームアカウントに関する情報やプレイ実績をまとめたポートフォリオサイトです。'
-					subheadingShort='ゲームアカウントの情報やプレイ実績をまとめたサイトです．'
-					imagePath='/src/assets/nodoame_portfolio.png'
-					altText='Example'
-					class='w-full'
-					target='_blank'
-				/>
-
-				<ProjectCard
-					href='https://music-atlas.netlify.app/'
-					heading='Music Atlas'
-					subheading='聴いている音楽の統計をまとめたサイトです．どの曲がカラオケに向いているかの分析や、聴いている曲の分布をプロットで統計的に確認できます．'
-					subheadingShort='聴いている音楽の統計をまとめたサイトです．カラオケ向きの曲も分析できます．'
-					imagePath='/src/assets/music-atlas.jpg'
-					altText='Music Atlas'
-					class='w-full'
-					target='_blank'
-				/>
-
-				<ProjectCard
-					href='https://throw-frow-darts.netlify.app/'
-					heading='ThrowFlowDarts'
-					subheading='無機質になりがちな自宅でのダーツの記録を、音とデザインでゲームのように楽しく記録できるアプリです．'
-					subheadingShort='自宅でのダーツの記録を、音とデザインでゲームのように楽しめるアプリです．'
-					imagePath='/src/assets/throw-frow-darts.jpg'
-					altText='ThrowFlowDarts'
-					class='w-full'
-					target='_blank'
-				/>
-
-				<ProjectCard
-					href='https://waste-tax.netlify.app/onboarding'
-					heading='TAKUS'
-					subheading='研修で作成したサイトを普段から利用できるように模倣・再構成したサイトです．'
-					subheadingShort='研修で作成したサイトを普段使いできるように再構成しました．'
-					imagePath='/src/assets/waste-tax.jpg'
-					altText='TAKUS'
-					class='w-full'
-					target='_blank'
-				/>
-
-				<ProjectCard
-					href='https://window-brain.netlify.app/'
-					heading='Window Brain'
-					subheading='作業中に使わないモニターを活用するためのサイトです．時計・BGM・天気などをウィジェットとして自由に配置し、おしゃれにカスタマイズできます．'
-					subheadingShort='使っていないモニターに時計・BGM・天気などのウィジェットを配置できるサイトです．'
-					imagePath='/src/assets/window-brain.jpg'
-					altText='Window Brain'
-					class='w-full'
-					target='_blank'
-				/>
-
-				<ProjectCard
-					href='https://way-point-map.netlify.app/'
-					heading='Way Point Map'
-					subheading='ゴルフ場をマップベースで閲覧し、1球あたりの値段や単価で比較できるサイトです．フィルタリングやヒートマップでのプロットにも対応しています．'
-					subheadingShort='ゴルフ場をマップ上で1球あたりの単価などで比較できるサイトです．'
-					imagePath='/src/assets/way-point-map.jpg'
-					altText='Way Point Map'
-					class='w-full'
-					target='_blank'
-				/>
-
-				<ProjectCard
-					href='https://color-recommend.netlify.app/'
-					heading='色相・トーン推薦アプリ'
-					subheading='研究内容のイラスト制作における色の推薦のデモを公開しています．'
-					imagePath='/src/assets/color-recommend-site.png'
-					altText='Example'
-					class='w-full'
-					target='_blank'
-				/>
-
-				<ProjectCard
-					href='https://valorant-point-viewer.netlify.app/'
-					heading='VALORANT Point Viewer'
-					subheading='VALORANTの各マップの定点動画をマップ上で確認できるWebサイトです。忘れがちな定点の動画をマップの座標に基づいて確認するツールとして制作しました。'
-					subheadingShort='VALORANTの各マップの定点動画をマップ上で確認できるサイトです．'
-					imagePath='/src/assets/valopoint.png'
-					altText='Example'
-					class='w-full'
-					target='_blank'
-				/>
-
-				<ProjectCard
-					href='https://mahjong-yaku-visualizer.netlify.app/'
-					heading='麻雀役ビジュアライザー'
-					subheading='麻雀の役を視覚的に確認できるWebサイトです。'
-					imagePath='/src/assets/mahjong-vis.png'
-					altText='Mahjong Yaku Visualizer'
-					class='w-full'
-					target='_blank'
-				/>
-
-				{
-					/*
-					<ProjectCard
-					href='https://juqs-map.netlify.app/'
-					heading='JUQSマップ'
-					subheading='JUQSと呼ばれるラクガキの写真をマップ上にまとめたサイトです．'
-					imagePath='/src/assets/juqs-map.png'
-					altText='Example'
-					class='w-full'
-					target='_blank'
-					/>
-				*/
-				}
-
-				{
-					/*
-					<ProjectCard
-					href='https://emar27181.github.io/'
-					heading='p5.js演習ブラウザ'
-					subheading='研究で作成した成果物を展示している試験的なサイトです．'
-					imagePath='/src/assets/demo-site.png'
-					altText='Example'
-					class='w-full'
-					target='_blank'
-					/>
-				*/
-				}
-
-				<ProjectCard
-					href='https://card-pocket.netlify.app/'
-					heading='Card Pocket（デモ）'
-					subheading='持ち運びの面倒な会員証をデジタルで管理するサービスです．現在製作途中のデモサイトです．'
-					subheadingShort='会員証をデジタルで管理するサービスです．現在製作中のデモです．'
-					imagePath='/src/assets/card-pocket.png'
-					altText='Card Pocket'
-					class='w-full'
-					target='_blank'
-				/>
-			</div>
+			<ProjectList lang='ja' moreLabel='その他の制作物' />
 		</Section>
 
 		{

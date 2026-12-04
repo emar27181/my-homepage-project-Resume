@@ -1,0 +1,10 @@
+---
+const { label, count } = Astro.props
+---
+<details class='group mt-4 rounded-2xl border border-border'>
+  <summary class='flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-3 text-sm font-medium focus-visible:outline focus-visible:outline-2 [&::-webkit-details-marker]:hidden'>
+    <span>{label} <span class='text-muted-foreground'>({count})</span></span>
+    <svg class='h-4 w-4 transition-transform group-open:rotate-180' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' aria-hidden='true'><path d='m6 9 6 6 6-6'/></svg>
+  </summary>
+  <div class='grid grid-cols-2 gap-2 px-2 pb-2 sm:gap-3 sm:px-3 sm:pb-3'><slot /></div>
+</details>

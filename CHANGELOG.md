@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-04
+
+- improve: 制作物カードのスクリーンショットを全件撮り直した(20件、2560x1600・JPEG品質82)。トップページではなく、各サービスを実際に操作した画面を撮影している(Hit Flow は射撃場ステージのプレイ画面、MD2D はテンプレート資料からスライドを生成した編集画面、Music Atlas は楽曲マップ、Memorio は知識グラフ、VALORANT Point Viewer は定点ピンを表示したマップ、PAD Atras は図鑑のアイコン表示、Board Game Craft はCPUとのオセロ対局、TAKUS は初期設定後のホーム画面など)。以前はトップページの自動撮影と手動の旧画像が混在し、旧画像は見出し文字列・旧ファイル名からの対応表で切り替えていた。
+- improve: 制作物データ(掲載順・折りたたみ区分・日英の文言・公開URL)を `src/data/projects.json` に一元化した。これまで日本語版と英語版のページにカードを1枚ずつ直書きしており、画像も日英で別ファイル(色相・トーン推薦アプリは ja が .png、en が .jpg)になっていた。ページは `ProjectList` を置くだけにし、撮影スクリプトも同じ JSON から URL を読む。掲載順・折りたたみ設定は変えていない。
+- feat: Memorio(memorio3.netlify.app)と Board Game Craft(board-game-craft.netlify.app)に公開URLを紐付けた。どちらも本人のリポジトリ(制作物データ・フッターのリンク)で公開先を確認した。Taraba Portfolio は公開先が第三者個人のサイトのため掲載許可を確認できるまで、TSU Portfolio・Web Pattern Lab は公開先が見つからないため、リンクなしのまま理由を `note` に残した。
+- improve: 先に追加されたユーザー提供画像(`project-*-curated.webp`: Hit Flow・MD2D・Flex Railway Map・Memorio、1280x588 などの縦横比・解像度がまちまちなスマホ撮影)は、同じ構図を撮影スクリプトで再現して 2560x1600 に揃え、画像の置き場所を `src/assets/projects/` の1箇所にした(Flex Railway Map は東京→新宿の経路と到着予定時刻、MD2D はデザインタブ、Memorio はダーク表示)。Hit Flow はユーザーが選んだ射撃場のプレイ画面を採用。元の webp は git 履歴から戻せる。
+- test: `src/data/projects.test.ts` を追加。ID重複、掲載しない制作物(SRUSA・K-Game・ライカ)の混入、公開URLのある制作物に撮影手順と画像があること、日英で順番・区分が一致すること、現在の掲載順を固定する。
+- fix: vitest に `@/site-config` のエイリアスが無く、v2/v3 のテスト5ファイルが読み込みエラーで落ちていたのを直した。
+- ci: サムネイル撮影ワークフローを手動実行のみにした(push のたびに撮り直すと、目視確認済みの画像が確認なしに上書きされるため)。
+- 撮影できなかった・課題が残るもの: Way Point Map は地図タイル(CARTO)が「API KEY REQUIRED」と表示されるサイト側の不具合があり、そのまま撮影している。
+
 ## 2026-09-15 (14)
 
 - feat: エンターテインメントコンピューティング2026特集号(情報処理学会論文誌、申請中)をresearchデータに追加。v1(`src/pages/index.astro`)には既にプレースホルダとして掲載されていた内容(タイトル・日付「2026年2月（申請中）」・学会リンク・動画)をそのままv2/data/portfolio.tsに転記した(en版も新規に対応する形で追加)。

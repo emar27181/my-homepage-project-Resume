@@ -1,0 +1,26 @@
+---
+// 制作物セクションの中身。データは src/data/projects.json(唯一の定義元)から読み、
+// 配列の順番がそのまま掲載順、collection が featured(常に表示) / more(折りたたみ) を決める。
+import ProjectCard from './ProjectCard.astro'
+import MoreProjects from './MoreProjects.astro'
+import { getProjects } from '../data/projects'
+import type { Language } from '../utils/i18n'
+
+interface Props {
+	lang: Language
+	moreLabel: string
+}
+const { lang, moreLabel } = Astro.props
+const projects = getProjects(lang)
+const featured = projects.filter((p) => p.collection === 'featured')
+const more = projects.filter((p) => p.collection === 'more')
+---
+
+<div class='grid grid-cols-2 gap-2 sm:gap-3'>
+	{featured.map((p) => <ProjectCard {...p} class='w-full' />)}
+</div>
+{more.length > 0 && (
+	<MoreProjects label={moreLabel} count={more.length}>
+		{more.map((p) => <ProjectCard {...p} class='w-full' />)}
+	</MoreProjects>
+)}

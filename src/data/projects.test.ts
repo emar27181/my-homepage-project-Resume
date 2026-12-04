@@ -1,0 +1,68 @@
+import { existsSync, readFileSync } from 'node:fs'
+import path from 'node:path'
+import { describe, expect, it } from 'vitest'
+import projects from './projects.json'
+import { getProjects } from './projects'
+
+const root = path.resolve(__dirname, '../..')
+const captureScript = readFileSync(path.join(root, 'scripts/capture-project-thumbnails.mjs'), 'utf8')
+
+describe('projects.json (制作物データの唯一の定義元)', () => {
+	it('id が重複しない', () => {
+		const ids = projects.map((p) => p.id)
+		expect(new Set(ids).size).toBe(ids.length)
+	})
+
+	it('掲載しないと決めた制作物(SRUSA・K-Game・ライカ)が入っていない', () => {
+		const text = JSON.stringify(projects.map((p) => [p.id, p.url, p.ja.heading, p.en.heading]))
+		expect(text).not.toMatch(/srusa|k-game|raika|ライカ/i)
+	})
+
+	it('公開URLのある制作物は撮影手順と撮影済み画像を持つ', () => {
+		for (const p of projects.filter((p) => p.url)) {
+			expect(p.url, p.id).toMatch(/^https:\/\//)
+			expect(captureScript, `${p.id} の撮影手順`).toContain(`${/-/.test(p.id) ? `'${p.id}'` : p.id}:`)
+			expect(existsSync(path.join(root, `src/assets/projects/${p.id}.jpg`)), `${p.id}.jpg`).toBe(true)
+		}
+	})
+
+	it('公開URLの無い制作物は、撮影・リンクできない理由を note に残す', () => {
+		for (const p of projects.filter((p) => !p.url)) expect((p as { note?: string }).note, p.id).toBeTruthy()
+	})
+
+	it('ja / en で同じ件数・同じ順番・同じ折りたたみ区分になる', () => {
+		const ja = getProjects('ja')
+		const en = getProjects('en')
+		expect(en.map((p) => [p.id, p.collection])).toEqual(ja.map((p) => [p.id, p.collection]))
+	})
+
+	it('現在の掲載順と折りたたみ設定を固定する', () => {
+		expect(projects.filter((p) => p.collection === 'featured').map((p) => p.id)).toEqual([
+			'flex-railway-map',
+			'hit-flow',
+			'md2d',
+			'gallery-portfolio',
+			'memorio',
+			'music-atlas',
+			'game-portfolio',
+			'portfolio',
+			'taraba-portfolio',
+			'tsu-portfolio',
+			'web-pattern-lab',
+			'smoke-atlas',
+			'valorant-point-viewer',
+			'takus',
+			'window-brain',
+			'pad-atras',
+			'color-recommend',
+			'throw-flow-darts'
+		])
+		expect(projects.filter((p) => p.collection === 'more').map((p) => p.id)).toEqual([
+			'lvme',
+			'board-game-craft',
+			'card-pocket',
+			'mahjong-yaku-visualizer',
+			'way-point-map'
+		])
+	})
+})

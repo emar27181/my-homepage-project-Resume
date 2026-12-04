@@ -37,22 +37,10 @@ export const translations = {
     galleryLinkSuffix: 'からご覧いただけます。',
     
     // プロジェクト
-    galleryPortfolio: 'ギャラリーポートフォリオ',
-    galleryPortfolioDesc: '制作したイラストや動画などをグリッド上に展示しています．',
-    colorRecommendApp: '色相・トーン推薦アプリ',
-    colorRecommendAppDesc: '研究内容のイラスト制作における色の推薦のデモを公開しています．',
-    portfolioSite: 'ポートフォリオ(このサイト)',
-    portfolioSiteDesc: '経歴などをまとめたポートフォリオサイトです．',
     juqsMap: 'JUQSマップ',
     juqsMapDesc: 'JUQSと呼ばれるラクガキの写真をマップ上にまとめたサイトです．',
-    gamePortfolio: 'ゲーム用ポートフォリオ',
-    gamePortfolioDesc: 'ゲームアカウントに関する情報やプレイ実績をまとめたポートフォリオサイトです。',
-    valorantPointViewer: 'VALORANT Point Viewer',
-    valorantPointViewerDesc: 'VALORANTの各マップの定点動画をマップ上で確認できるWebサイトです。プレイヤーがマップを理解し、戦略を練るためのツールとして制作しました。',
     p5jsBrowser: 'p5.js演習ブラウザ',
     p5jsBrowserDesc: '研究で作成した成果物を展示しています．',
-    mahjongYakuVisualizer: '麻雀役ビジュアライザー',
-    mahjongYakuVisualizerDesc: '麻雀の役を視覚的に確認できるWebサイトです。',
     
     // 研究
     researchTitle: '配色の推薦によるイラスト制作の支援',
@@ -108,22 +96,10 @@ export const translations = {
     galleryLinkSuffix: '.',
     
     // Projects
-    galleryPortfolio: 'Gallery Portfolio',
-    galleryPortfolioDesc: 'Displaying illustrations and videos I created in a grid layout.',
-    colorRecommendApp: 'Hue & Tone Recommendation App',
-    colorRecommendAppDesc: 'A demo of my research on color recommendation for illustration.',
-    portfolioSite: 'Portfolio (This Site)',
-    portfolioSiteDesc: 'A portfolio site summarizing my career and achievements.',
     juqsMap: 'JUQS Map',
     juqsMapDesc: 'A site that compiles photos of doodles called JUQS on a map.',
-    gamePortfolio: 'Gaming Portfolio',
-    gamePortfolioDesc: 'A portfolio site summarizing information about my gaming accounts and play achievements.',
-    valorantPointViewer: 'VALORANT Point Viewer',
-    valorantPointViewerDesc: 'A website where you can check fixed-point videos of each VALORANT map on the map. Created as a tool for players to understand maps and develop strategies.',
     p5jsBrowser: 'p5.js Exercise Browser',
     p5jsBrowserDesc: 'Exhibiting the results created in my research.',
-    mahjongYakuVisualizer: 'Mahjong Yaku Visualizer',
-    mahjongYakuVisualizerDesc: 'A website for visually checking mahjong winning hands.',
     
     // Research
     researchTitle: 'Supporting Illustration Creation Through Color Palette Recommendations',

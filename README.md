@@ -53,8 +53,29 @@
 
 ## テスト
 
-- `npm run test`(= `vitest run`)で、v2のターミナルロジック(仮想ファイルシステム・コマンド・エンジン)のユニットテストを実行する。
+- `npm run test`(= `vitest run`)で、v2のターミナルロジック(仮想ファイルシステム・コマンド・エンジン)と、制作物データ(`src/data/projects.json`: ID重複・掲載順・撮影済み画像の有無など)のテストを実行する。
 - v2に変更を加えたら、`npm run build`(型チェック含む)・`npm run test`の両方が通ることを確認してからコミットする。
+
+## 制作物の追加・スクリーンショット撮影
+
+制作物カードのデータ(掲載順・日英の文言・公開URL)は `src/data/projects.json` の1箇所にだけ書く。画像は撮影スクリプトが `src/assets/projects/<id>.jpg` に出力する。
+
+```sh
+# Playwright を一時的に入れる(package.json には追加しない)
+npm install --no-save --package-lock=false playwright@1.56.1
+npx playwright install chromium
+
+# 全件 / 指定した id だけ撮影(2560x1600, JPEG 品質82)
+node scripts/capture-project-thumbnails.mjs
+node scripts/capture-project-thumbnails.mjs hit-flow md2d
+
+# 下見用(1280x800 の PNG を別フォルダへ。リポジトリの画像は変わらない)
+SCALE=1 OUT=/tmp/shots node scripts/capture-project-thumbnails.mjs md2d
+```
+
+- 各サイトで「どの画面まで操作してから撮るか」はスクリプト内の `flows` に1件ずつ書く。新しい制作物を足したら `projects.json` と `flows` の両方に追加する(片方だけだとテストが落ちる)。
+- 撮影に失敗したサイトは既存の画像を残し、`<id>.failed.png` に失敗時の画面を保存する。
+- GitHub Actions の `Capture project thumbnails` から手動でも実行できる(撮った画像は develop に自動コミットされるので、プレビューで目視確認すること)。
 
 ## デプロイ方法
 
@@ -147,3 +168,8 @@ To add images in blog articles, insert a folder in the `src/content/` directory,
 To change the theme colours of the site, edit the `src/styles/app.css` file.
 
 To change the fonts of the site, add your font files into `/public`, add it as a `@font-face` in the `src/styles/app.css` file, as a `fontFamily` in the `tailwind.config.js` file, and apply the new font class to the `body` tag in the `src/layouts/BaseLayout.astro` file.
+
+
+## 開発作業の途中保存
+
+AIエージェントは [AGENTS.md](AGENTS.md) と [CLAUDE.md](CLAUDE.md) のチェックポイント保存規約に従い、撮影・実装・調査を小単位でコミット・pushする。作業中断時は保存済みの成果と既存PRを照合して再開する。本番公開は別のリリース判断とする。

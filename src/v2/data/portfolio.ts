@@ -85,6 +85,9 @@ export interface Project {
 
 const projectsByLang: Record<Language, Project[]> = {
 	ja: [
+		{"slug":"hit-flow","heading":"Hit Flow","summary":"ブラウザで遊べるFPSとミニゲームの実験環境。","concept":"ブラウザで遊べるFPSとミニゲームの実験環境。","tech":["Web","3D"],"year":"2026","href":"https://develop.hit-flow.pages.dev/"},
+		{"slug":"md2d","heading":"MD2D","summary":"Markdownからデザインを選び、プレゼンテーションなどに書き出すツール。","concept":"Markdownからデザインを選び、プレゼンテーションなどに書き出すツール。","tech":["Markdown","PPTX"],"year":"2026","href":"https://md2d.pages.dev/ja/"},
+		{"slug":"web-pattern-lab","heading":"Web Pattern Lab","summary":"再利用可能なUI・レイアウト・操作パターンの実験集。","concept":"再利用可能なUI・レイアウト・操作パターンの実験集。","tech":["Astro","TypeScript"],"year":"2026"},
 		{
 			slug: 'flex-railway-map',
 			heading: 'Flex Railway Map',
@@ -114,10 +117,10 @@ const projectsByLang: Record<Language, Project[]> = {
 		{
 			slug: 'memorio',
 			heading: 'Memorio',
-			summary: '日々の出来事を記録し、振り返るための個人用ログ。',
+			summary: '記憶・経験・情報のつながりをノードで可視化するツール。',
 			concept:
-				'短い日記とタグだけで日々の出来事を記録し、あとから検索・振り返りできるようにする個人用メモリーログ。',
-			tech: ['Astro', 'SQLite'],
+				'記憶や知識の関係をグラフで探索し、振り返りや発見を支援する。',
+			tech: ['Graph Visualization', 'Web UI'],
 			year: '2025'
 		},
 		{
@@ -150,6 +153,9 @@ const projectsByLang: Record<Language, Project[]> = {
 		}
 	],
 	en: [
+		{"slug":"hit-flow","heading":"Hit Flow","summary":"A browser-based FPS and experimental minigame platform.","concept":"A browser-based FPS and experimental minigame platform.","tech":["Web","3D"],"year":"2026","href":"https://develop.hit-flow.pages.dev/"},
+		{"slug":"md2d","heading":"MD2D","summary":"A tool for turning Markdown into designed presentations and other exports.","concept":"A tool for turning Markdown into designed presentations and other exports.","tech":["Markdown","PPTX"],"year":"2026","href":"https://md2d.pages.dev/ja/"},
+		{"slug":"web-pattern-lab","heading":"Web Pattern Lab","summary":"An experimental collection of reusable UI, layout and interaction patterns.","concept":"An experimental collection of reusable UI, layout and interaction patterns.","tech":["Astro","TypeScript"],"year":"2026"},
 		{
 			slug: 'flex-railway-map',
 			heading: 'Flex Railway Map',
@@ -180,10 +186,10 @@ const projectsByLang: Record<Language, Project[]> = {
 		{
 			slug: 'memorio',
 			heading: 'Memorio',
-			summary: 'A personal log for recording and revisiting daily events.',
+			summary: 'A tool for visualizing connections between memories, experiences and information.',
 			concept:
-				'A personal memory log that records daily events as short entries with tags, made to be searched and revisited later.',
-			tech: ['Astro', 'SQLite'],
+				'Explore relationships between memories and knowledge through an interactive graph.',
+			tech: ['Graph Visualization', 'Web UI'],
 			year: '2025'
 		},
 		{

@@ -54,28 +54,14 @@
 
 ## 制作物セクション
 
-- カードの表示順（2026-08-27 確定）
-
-  1. ギャラリーポートフォリオ
-  2. ポートフォリオ(このサイト)
-  3. Flex Railway Map
-  4. ゲーム用ポートフォリオ
-  5. Music Atlas
-  6. ThrowFlowDarts
-  7. TAKUS
-  8. Window Brain
-  9. Way Point Map
-  10. 色相・トーン推薦アプリ
-  11. VALORANT Point Viewer
-  12. 麻雀役ビジュアライザー
-  13. Card Pocket（デモ）
-
-- **非表示（コメントアウトして残している）**: JUQSマップ / p5.js演習ブラウザ
-
-- 日本語版・英語版の両方に同じカードを追加する
-  - 日本語版: `src/pages/index.astro`
-  - 英語版: `src/pages/en/index.astro`
-
+- **制作物データの唯一の定義元は `src/data/projects.json`**（2026-12-04 確定）
+  - 掲載順 = 配列の順番。`collection` が `featured`（常に表示）/ `more`（「その他の制作物」に折りたたみ）を決める
+  - 日本語・英語の見出し・説明文、公開URL、画像の対応（`id`）をここに1回だけ書く。ページ側（`src/pages/index.astro` / `src/pages/en/index.astro`）は `ProjectList` を置くだけで、カードを直接書かない
+  - 現在の掲載順と折りたたみ設定は `src/data/projects.test.ts` で固定している。順番を変えるときはテストの期待値も同じコミットで直す
+- **公開URLの無い制作物**は `url: null` とし、リンクにしない（カードは見出し入りのプレースホルダー表示）。撮影・リンクできない理由を `note` に必ず書く
+  - Taraba Portfolio: 公開先は第三者個人のサイト。本人の掲載許可を確認できるまでリンク・撮影しない
+  - TSU Portfolio / Web Pattern Lab: 公開先が見つからない
+- **掲載しない**: SRUSA・K-Game・ライカ（テストで混入を検出する）
 - **表記はサイト自身の名前に合わせる**（URLのスラッグではない）
 
   | 表記 | URL |
@@ -85,9 +71,14 @@
 
 ## 制作物のスクリーンショット
 
-- 保存先: `src/assets/`、形式は JPEG
-- 撮影条件: ビューポート 1280x800 / `deviceScaleFactor: 2` / JPEG 品質 82
-- 初回表示のモーダルやオンボーディングは閉じてから撮影する
+- 保存先: `src/assets/projects/<id>.jpg`（`id` は `src/data/projects.json` の `id`）。他の場所に置かない
+- 撮影は `node scripts/capture-project-thumbnails.mjs [id ...]` で行う。手作業で撮った画像を置かない
+- 撮影条件: 出力 2560x1600（ビューポート 1280x800 / `deviceScaleFactor: 2`）/ JPEG 品質 82
+  - 1280x800 では主要画面が収まらないサイトだけ、CSSビューポートを広げて倍率を下げ、出力画素数は同じ 2560x1600 に揃える（VALORANT Point Viewer: 1600x1000 @1.6）
+- トップページではなく、最もよく使う画面・魅力が伝わる画面まで実際に操作してから撮る。Cookieバナー・読み込み画面・初回モーダルは閉じる
+- ゲームは実際にプレイしている画面を撮る（Hit Flow: 射撃場ステージで1発撃った状態）
+- 入力が必要な画面には、アプリ自身が表示する入力例かサンプルデータだけを使う。個人情報・非公開データは写さない
+- GitHub Actions の `Capture project thumbnails` は手動実行のみ（push で自動撮影しない）。撮り直した画像は目視確認してから残す
 
 ## 公開表示名と検索
 
