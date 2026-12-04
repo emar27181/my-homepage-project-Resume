@@ -147,3 +147,8 @@ To add images in blog articles, insert a folder in the `src/content/` directory,
 To change the theme colours of the site, edit the `src/styles/app.css` file.
 
 To change the fonts of the site, add your font files into `/public`, add it as a `@font-face` in the `src/styles/app.css` file, as a `fontFamily` in the `tailwind.config.js` file, and apply the new font class to the `body` tag in the `src/layouts/BaseLayout.astro` file.
+
+
+## 開発作業の途中保存
+
+AIエージェントは [AGENTS.md](AGENTS.md) と [CLAUDE.md](CLAUDE.md) のチェックポイント保存規約に従い、撮影・実装・調査を小単位でコミット・pushする。作業中断時は保存済みの成果と既存PRを照合して再開する。本番公開は別のリリース判断とする。
