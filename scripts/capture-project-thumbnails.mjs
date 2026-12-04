@@ -5,7 +5,9 @@ const targets = {
   'md2d': 'https://md2d.pages.dev/ja/',
   'smoke-atlas': 'https://smoke-map.netlify.app/',
   'pad-atras': 'https://pad-atras.netlify.app/',
-  'raika': 'https://develop.hit-flow.pages.dev/tools/raika/'
+  'flex-railway-map': 'https://flex-railway-map.netlify.app/',
+  'valorant-point-viewer': 'https://valorant-point-viewer.netlify.app/',
+  'card-pocket': 'https://card-pocket.netlify.app/'
 }
 const dir = 'src/assets'
 await mkdir(dir, { recursive: true })
