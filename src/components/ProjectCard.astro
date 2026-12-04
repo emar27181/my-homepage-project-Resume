@@ -17,8 +17,10 @@ const {
 const thumbnailIds: Record<string, string> = { 'Hit Flow': 'hit-flow', MD2D: 'md2d', 'Smoke Atlas': 'smoke-atlas', 'PAD Atras': 'pad-atras', 'ライカ / Raika': 'raika', Memorio: 'memorio', 'Web Pattern Lab': 'web-pattern-lab' }
 const thumbnailId = thumbnailIds[heading.replace(/（開発中）| \(in development\)/g, '')]
 const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/*.{jpeg,jpg,png,gif}')
-const generatedPath = thumbnailId ? `/src/assets/project-${thumbnailId}.jpg` : undefined
-const resolvedImagePath = imagePath || (generatedPath && images[generatedPath] ? generatedPath : undefined)
+const assetIds: Record<string, string> = { '/src/assets/flex-rail-map.png': 'flex-railway-map', '/src/assets/valopoint.png': 'valorant-point-viewer', '/src/assets/card-pocket.png': 'card-pocket' }
+const resolvedId = assetIds[imagePath] || thumbnailId
+const generatedPath = resolvedId ? `/src/assets/project-${resolvedId}.jpg` : undefined
+const resolvedImagePath = (generatedPath && images[generatedPath] ? generatedPath : undefined) || imagePath
 if (imagePath && !images[imagePath])
 	throw new Error(`"${imagePath}" does not exist in glob: "src/assets/*.{jpeg,jpg,png,gif}"`)
 ---
