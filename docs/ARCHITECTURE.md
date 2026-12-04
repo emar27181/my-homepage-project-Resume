@@ -7,6 +7,18 @@
 - **v3** (`/v3`, `src/pages/v3/index.astro` + `src/v3/**`): 研究者ポートフォリオ風のデザイン（[emar27181/portfolio-taraba](https://github.com/emar27181/portfolio-taraba)から移植）。v1・v2とヘッダーの相互リンクで行き来する。詳細は後述。
 - v2・v3はいずれもv1の`BaseLayout`/`Header`/`Footer`/`ThemeProvider`を使わない。それぞれ自前の世界観を持つ、独立した1ページとして実装している（`BaseHead`のみ共用してSEO/メタタグを揃えている）。
 
+## v1 の制作物セクション
+
+```
+src/data/projects.json        # 唯一の定義元。id・公開URL・collection(featured/more)・日英の文言。配列順=掲載順
+src/data/projects.ts          # getProjects(lang): 表示言語を解決し、ProjectCard の props の形にする
+src/components/ProjectList.astro  # featured をグリッド、more を MoreProjects(折りたたみ)に並べる
+src/components/ProjectCard.astro  # src/assets/projects/<id>.jpg があれば表示、無ければ見出し入りプレースホルダー
+scripts/capture-project-thumbnails.mjs  # projects.json の url を開き、サイトごとの操作手順(flows)を実行して撮影
+```
+
+**依存の向き**: `pages/index.astro`・`pages/en/index.astro` → `ProjectList` → `projects.ts` → `projects.json`。撮影スクリプトも同じ `projects.json` から URL を読むので、URL を変えるときに2箇所を直す必要はない。画像と制作物の対応は `id` だけで決まり、見出し文字列や旧ファイル名からの対応表は持たない。
+
 ## v2 のディレクトリ構成と責務
 
 ```
