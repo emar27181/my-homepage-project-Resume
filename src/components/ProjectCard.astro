@@ -16,13 +16,12 @@ const {
 } = Astro.props
 const thumbnailIds: Record<string, string> = { 'Hit Flow': 'hit-flow', MD2D: 'md2d', 'Smoke Atlas': 'smoke-atlas', 'PAD Atras': 'pad-atras', 'ライカ / Raika': 'raika', Memorio: 'memorio', 'Web Pattern Lab': 'web-pattern-lab' }
 const thumbnailId = thumbnailIds[heading.replace(/（開発中）| \(in development\)/g, '')]
-const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/*.{jpeg,jpg,png,gif}')
+const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/*.{jpeg,jpg,png,gif,webp}')
 const assetIds: Record<string, string> = { '/src/assets/flex-rail-map.png': 'flex-railway-map', '/src/assets/valopoint.png': 'valorant-point-viewer', '/src/assets/card-pocket.png': 'card-pocket' }
 const resolvedId = assetIds[imagePath] || thumbnailId
 const generatedPath = resolvedId ? `/src/assets/project-${resolvedId}.jpg` : undefined
-const resolvedImagePath = (generatedPath && images[generatedPath] ? generatedPath : undefined) || imagePath
-if (imagePath && !images[imagePath])
-	throw new Error(`"${imagePath}" does not exist in glob: "src/assets/*.{jpeg,jpg,png,gif}"`)
+const curatedPath = resolvedId ? `/src/assets/project-${resolvedId}-curated.webp` : undefined
+const resolvedImagePath = [curatedPath, generatedPath, imagePath].find(path => path && images[path])
 ---
 
 <Tag
@@ -34,12 +33,16 @@ if (imagePath && !images[imagePath])
 	href={href}
 	target={target}
 >
-	{resolvedImagePath ? <Image
-		src={images[resolvedImagePath]()}
-		alt={altText}
-		class='aspect-square sm:aspect-auto w-full rounded-2xl rounded-bl-none rounded-br-none object-cover sm:h-48'
-		loading='eager'
-	/> : <div class='flex aspect-square w-full items-center justify-center rounded-t-2xl bg-muted px-3 text-center text-lg font-medium sm:aspect-auto sm:h-48' aria-hidden='true'>{heading}</div>}
+	<div class='project-thumbnail rounded-t-2xl bg-muted'>
+		{resolvedImagePath && images[resolvedImagePath] ? <Image
+			src={images[resolvedImagePath]()}
+			alt={altText}
+			class='project-thumbnail-image'
+			loading='eager'
+		/> : <span class='project-thumbnail-placeholder text-muted-foreground' aria-hidden='true'>
+			<svg width='28' height='28' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2'/><circle cx='8.5' cy='8.5' r='1.5'/><path d='m21 15-5-5L5 21'/></svg>
+		</span>}
+	</div>
 	<div class='flex flex-col gap-y-0.5 px-3 py-3 sm:px-5 sm:py-4'>
 		<h1 class='text-base font-medium sm:text-lg'>{heading}</h1>
 		<h2 class='text-sm text-muted-foreground sm:text-base'>
@@ -50,3 +53,22 @@ if (imagePath && !images[imagePath])
 
 	<slot />
 </Tag>
+
+<style>
+	/* The shared media slot owns its geometry, independent of the asset's size. */
+	.project-thumbnail {
+		position: relative;
+		width: 100%;
+		aspect-ratio: var(--project-thumbnail-ratio, 16 / 10);
+		flex: none;
+		overflow: hidden;
+	}
+	.project-thumbnail-image, .project-thumbnail-placeholder {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+	.project-thumbnail-image { object-fit: contain; }
+	.project-thumbnail-placeholder { display: grid; place-items: center; }
+</style>
