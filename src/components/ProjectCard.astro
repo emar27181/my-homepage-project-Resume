@@ -3,25 +3,11 @@ import { Image } from 'astro:assets'
 import type { ImageMetadata } from 'astro'
 import { cn } from '@/utils'
 
-const {
-	as: Tag = 'a',
-	class: className,
-	href,
-	heading,
-	subheading,
-	subheadingShort,
-	imagePath,
-	altText,
-	target
-} = Astro.props
-const thumbnailIds: Record<string, string> = { 'Hit Flow': 'hit-flow', MD2D: 'md2d', 'Smoke Atlas': 'smoke-atlas', 'PAD Atras': 'pad-atras', 'ライカ / Raika': 'raika', Memorio: 'memorio', 'Web Pattern Lab': 'web-pattern-lab' }
-const thumbnailId = thumbnailIds[heading.replace(/（開発中）| \(in development\)/g, '')]
-const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/*.{jpeg,jpg,png,gif,webp}')
-const assetIds: Record<string, string> = { '/src/assets/flex-rail-map.png': 'flex-railway-map', '/src/assets/valopoint.png': 'valorant-point-viewer', '/src/assets/card-pocket.png': 'card-pocket' }
-const resolvedId = assetIds[imagePath] || thumbnailId
-const generatedPath = resolvedId ? `/src/assets/project-${resolvedId}.jpg` : undefined
-const curatedPath = resolvedId ? `/src/assets/project-${resolvedId}-curated.webp` : undefined
-const resolvedImagePath = [curatedPath, generatedPath, imagePath].find(path => path && images[path])
+// 画像は scripts/capture-project-thumbnails.mjs が撮影した src/assets/projects/<id>.jpg だけを使う。
+// 撮影できていない制作物(公開URLが無い等)はアイコンのプレースホルダーを出す。
+const { as: Tag = 'a', class: className, href, id, subheading, subheadingShort, heading, altText, target } = Astro.props
+const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/projects/*.jpg')
+const image = images[`/src/assets/projects/${id}.jpg`]
 ---
 
 <Tag
@@ -34,8 +20,8 @@ const resolvedImagePath = [curatedPath, generatedPath, imagePath].find(path => p
 	target={target}
 >
 	<div class='project-thumbnail rounded-t-2xl bg-muted'>
-		{resolvedImagePath && images[resolvedImagePath] ? <Image
-			src={images[resolvedImagePath]()}
+		{image ? <Image
+			src={image()}
 			alt={altText}
 			class='project-thumbnail-image'
 			loading='eager'
@@ -56,6 +42,7 @@ const resolvedImagePath = [curatedPath, generatedPath, imagePath].find(path => p
 
 <style>
 	/* The shared media slot owns its geometry, independent of the asset's size. */
+	/* 撮影画像は 2560x1600 = 16:10 に揃えているので、枠と同じ比率で余白なく収まる */
 	.project-thumbnail {
 		position: relative;
 		width: 100%;
