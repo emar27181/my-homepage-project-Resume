@@ -7,7 +7,10 @@ export default defineConfig({
 	},
 	resolve: {
 		alias: {
-			'@/v2': path.resolve(__dirname, 'src/v2')
+			// tsconfig.json の paths と同じ解決にする(v2 のデータが @/site-config を読むため)
+			'@/site-config': path.resolve(__dirname, 'src/site.config.ts'),
+			'@/v2': path.resolve(__dirname, 'src/v2'),
+			'@/v3': path.resolve(__dirname, 'src/v3')
 		}
 	}
 })
