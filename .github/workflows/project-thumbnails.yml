@@ -5,6 +5,7 @@ on:
     branches: [develop]
     paths:
       - .github/workflows/project-thumbnails.yml
+      - scripts/capture-project-thumbnails.mjs
 permissions:
   contents: write
 concurrency:
@@ -25,7 +26,7 @@ jobs:
       - run: node scripts/capture-project-thumbnails.mjs
       - name: Commit captured images
         run: |
-          git add -- 'src/assets/project-*.jpg'
+          git add -- src/assets
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
