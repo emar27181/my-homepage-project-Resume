@@ -62,7 +62,7 @@ const seoDescription = `${portfolioIdentity.displayName} (${portfolioIdentity.na
 				</a>
 				{t.githubLinkSuffix}
 				<br />
-				<span class='text-xs text-muted-foreground/60'>Last updated: September 9, 2026</span>
+				<span class='text-xs text-muted-foreground/60'>Last updated: December 4, 2026</span>
 			</p>
 		</Section>
 
@@ -95,6 +95,67 @@ const seoDescription = `${portfolioIdentity.displayName} (${portfolioIdentity.na
 
 		<Section title={t.projects} id='projects'>
 			<div class='grid grid-cols-2 gap-2 sm:gap-3'>
+				
+				<ProjectCard
+					heading="Hit Flow"
+					subheading="Browser-based FPS and minigames."
+					altText="Hit Flow"
+					class='w-full'
+					href='https://develop.hit-flow.pages.dev/'
+					target='_blank'
+				/>
+
+				<ProjectCard
+					heading="MD2D"
+					subheading="Create slides from Markdown and export to PPTX and other formats."
+					altText="MD2D"
+					class='w-full'
+					href='https://md2d.pages.dev/'
+					target='_blank'
+				/>
+
+				<ProjectCard
+					heading="Memorio"
+					subheading="Explore connections between memories and knowledge."
+					altText="Memorio"
+					class='w-full'
+					as='div'
+				/>
+
+				<ProjectCard
+					heading="Web Pattern Lab"
+					subheading="A lab for reusable UI and design patterns."
+					altText="Web Pattern Lab"
+					class='w-full'
+					as='div'
+				/>
+
+				<ProjectCard
+					heading="Smoke Atlas"
+					subheading="A map of designated smoking areas."
+					altText="Smoke Atlas"
+					class='w-full'
+					href='https://smoke-map.netlify.app/'
+					target='_blank'
+				/>
+
+				<ProjectCard
+					heading="PAD Atras (in development)"
+					subheading="An unofficial team-building tool based on owned monsters."
+					altText="PAD Atras（開発中）"
+					class='w-full'
+					href='https://pad-atras.netlify.app/'
+					target='_blank'
+				/>
+
+				<ProjectCard
+					heading="ライカ / Raika (in development)"
+					subheading="An experimental browser-based 2D VTuber model."
+					altText="ライカ / Raika（開発中）"
+					class='w-full'
+					as='div'
+				/>
+
 				<ProjectCard
 					href='https://emar27181-gallery-portfolio.netlify.app/'
 					heading={t.galleryPortfolio}
