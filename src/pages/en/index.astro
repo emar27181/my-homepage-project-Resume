@@ -4,6 +4,7 @@ import { portfolioIdentity } from '../../site.config'
 import Section from '../../components/Section.astro'
 import Card from '../../components/Card.astro'
 import ProjectCard from '../../components/ProjectCard.astro'
+import MoreProjects from '../../components/MoreProjects.astro'
 import SkillLayout from '../../components/SkillLayout.astro'
 import '../../styles/app.css'
 import Gallery from '../../components/Gallery.astro'
@@ -176,6 +177,22 @@ const seoDescription = `${portfolioIdentity.displayName} (${portfolioIdentity.na
 				/>
 
 				<ProjectCard
+					heading="Taraba Portfolio"
+					subheading="A portfolio website for researchers and doctoral students."
+					altText="Taraba Portfolio"
+					class='w-full'
+					as='div'
+				/>
+
+				<ProjectCard
+					heading="TSU Portfolio"
+					subheading="An architecture portfolio for a graduate student."
+					altText="TSU Portfolio"
+					class='w-full'
+					as='div'
+				/>
+
+				<ProjectCard
 					heading="Web Pattern Lab"
 					subheading="A lab for reusable UI and design patterns."
 					altText="Web Pattern Lab"
@@ -193,28 +210,6 @@ const seoDescription = `${portfolioIdentity.displayName} (${portfolioIdentity.na
 				/>
 
 				<ProjectCard
-					href='https://throw-frow-darts.netlify.app/'
-					heading='ThrowFlowDarts'
-					subheading='An app that turns otherwise dull at-home darts scorekeeping into a game-like experience through sound and design.'
-					subheadingShort='At-home darts scorekeeping made game-like with sound and design.'
-					imagePath='/src/assets/throw-frow-darts.jpg'
-					altText='ThrowFlowDarts'
-					class='w-full'
-					target='_blank'
-				/>
-
-				<ProjectCard
-					href='https://window-brain.netlify.app/'
-					heading='Window Brain'
-					subheading='A site that turns an unused monitor into a stylish dashboard, letting you arrange and customize widgets such as a clock, BGM, and weather.'
-					subheadingShort='Turn an unused monitor into a customizable widget dashboard.'
-					imagePath='/src/assets/window-brain.jpg'
-					altText='Window Brain'
-					class='w-full'
-					target='_blank'
-				/>
-
-				<ProjectCard
 					href='https://valorant-point-viewer.netlify.app/'
 					heading={t.valorantPointViewer}
 					subheading={t.valorantPointViewerDesc}
@@ -226,22 +221,23 @@ const seoDescription = `${portfolioIdentity.displayName} (${portfolioIdentity.na
 				/>
 
 				<ProjectCard
-					href='https://mahjong-yaku-visualizer.netlify.app/'
-					heading={t.mahjongYakuVisualizer}
-					subheading={t.mahjongYakuVisualizerDesc}
-					imagePath='/src/assets/mahjong-vis.png'
-					altText='Mahjong Yaku Visualizer'
-					class='w-full'
-					target='_blank'
-				/>
-
-				<ProjectCard
 					href='https://waste-tax.netlify.app/onboarding'
 					heading='TAKUS'
 					subheading='A site rebuilt from a project I created during training, reworked so that it can be used in everyday life.'
 					subheadingShort='A training project rebuilt for everyday use.'
 					imagePath='/src/assets/waste-tax.jpg'
 					altText='TAKUS'
+					class='w-full'
+					target='_blank'
+				/>
+
+				<ProjectCard
+					href='https://window-brain.netlify.app/'
+					heading='Window Brain'
+					subheading='A site that turns an unused monitor into a stylish dashboard, letting you arrange and customize widgets such as a clock, BGM, and weather.'
+					subheadingShort='Turn an unused monitor into a customizable widget dashboard.'
+					imagePath='/src/assets/window-brain.jpg'
+					altText='Window Brain'
 					class='w-full'
 					target='_blank'
 				/>
@@ -266,6 +262,34 @@ const seoDescription = `${portfolioIdentity.displayName} (${portfolioIdentity.na
 				/>
 
 				<ProjectCard
+					href='https://throw-frow-darts.netlify.app/'
+					heading='ThrowFlowDarts'
+					subheading='An app that turns otherwise dull at-home darts scorekeeping into a game-like experience through sound and design.'
+					subheadingShort='At-home darts scorekeeping made game-like with sound and design.'
+					imagePath='/src/assets/throw-frow-darts.jpg'
+					altText='ThrowFlowDarts'
+					class='w-full'
+					target='_blank'
+				/>
+			</div>
+			<MoreProjects label="More projects" count={5}>
+				<ProjectCard
+					heading="LVME"
+					subheading="Habit tracking and character progression."
+					altText="LVME"
+					class='w-full'
+					href='https://lvme-app.netlify.app/' target='_blank'
+				/>
+
+				<ProjectCard
+					heading="Board Game Craft"
+					subheading="Create and play board games in the browser."
+					altText="Board Game Craft"
+					class='w-full'
+					as='div'
+				/>
+
+				<ProjectCard
 					href='https://card-pocket.netlify.app/'
 					heading='Card Pocket (Demo)'
 					subheading='Manage membership cards digitally. A work-in-progress demo.'
@@ -274,9 +298,25 @@ const seoDescription = `${portfolioIdentity.displayName} (${portfolioIdentity.na
 					class='w-full'
 					target='_blank'
 				/>
-				*/
-				}
-			</div>
+
+				<ProjectCard
+					href='https://mahjong-yaku-visualizer.netlify.app/'
+					heading={t.mahjongYakuVisualizer}
+					subheading={t.mahjongYakuVisualizerDesc}
+					imagePath='/src/assets/mahjong-vis.png'
+					altText='Mahjong Yaku Visualizer'
+					class='w-full'
+					target='_blank'
+				/>
+
+				<ProjectCard
+					heading="Way Point Map"
+					subheading="Compare golf practice facilities on a map."
+					altText="Way Point Map"
+					class='w-full'
+					href='https://way-point-map.netlify.app/' target='_blank'
+				/>
+			</MoreProjects>
 		</Section>
 
 		<Section title={t.research} id='research'>
