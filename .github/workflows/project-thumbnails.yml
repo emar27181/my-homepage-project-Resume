@@ -1,11 +1,14 @@
 name: Capture project thumbnails
+# 撮影は手動実行のみ。push のたびに自動で撮り直すと、目視確認済みの画像
+# (例: Hit Flow のプレイ画面)が確認なしに上書きされるため。
+# 特定の制作物だけ撮り直す場合は ids に空白区切りで ID(src/data/projects.json の id)を渡す。
 on:
   workflow_dispatch:
-  push:
-    branches: [develop]
-    paths:
-      - .github/workflows/project-thumbnails.yml
-      - scripts/capture-project-thumbnails.mjs
+    inputs:
+      ids:
+        description: 'Project ids to capture (space separated, empty = all)'
+        required: false
+        default: ''
 permissions:
   contents: write
 concurrency:
@@ -15,7 +18,7 @@ jobs:
   capture:
     if: github.ref == 'refs/heads/develop'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,10 +26,10 @@ jobs:
           node-version: 22
       - run: npm install --no-save --package-lock=false playwright@1.56.1
       - run: npx playwright install --with-deps chromium
-      - run: node scripts/capture-project-thumbnails.mjs
+      - run: node scripts/capture-project-thumbnails.mjs ${{ inputs.ids }}
       - name: Commit captured images
         run: |
-          git add -- src/assets
+          git add -- src/assets/projects
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
