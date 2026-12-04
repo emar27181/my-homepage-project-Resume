@@ -4,6 +4,7 @@ import { portfolioIdentity } from '../site.config'
 import Section from '../components/Section.astro'
 import Card from '../components/Card.astro'
 import ProjectCard from '../components/ProjectCard.astro'
+import MoreProjects from '../components/MoreProjects.astro'
 //import Label from '../components/Label.astro'
 import SkillLayout from '../components/SkillLayout.astro'
 import '../styles/app.css'
@@ -196,6 +197,22 @@ const seoDescription = `${portfolioIdentity.displayName}（${portfolioIdentity.n
 				/>
 
 				<ProjectCard
+					heading="Taraba Portfolio"
+					subheading="研究者・博士課程学生向けのポートフォリオサイト。"
+					altText="Taraba Portfolio"
+					class='w-full'
+					as='div'
+				/>
+
+				<ProjectCard
+					heading="TSU Portfolio"
+					subheading="建築系大学院生向けの作品・経歴紹介サイト。"
+					altText="TSU Portfolio"
+					class='w-full'
+					as='div'
+				/>
+
+				<ProjectCard
 					heading="Web Pattern Lab"
 					subheading="再利用可能なUI・設計パターンの実験集。"
 					altText="Web Pattern Lab"
@@ -213,28 +230,6 @@ const seoDescription = `${portfolioIdentity.displayName}（${portfolioIdentity.n
 				/>
 
 				<ProjectCard
-					href='https://throw-frow-darts.netlify.app/'
-					heading='ThrowFlowDarts'
-					subheading='無機質になりがちな自宅でのダーツの記録を、音とデザインでゲームのように楽しく記録できるアプリです．'
-					subheadingShort='自宅でのダーツの記録を、音とデザインでゲームのように楽しめるアプリです．'
-					imagePath='/src/assets/throw-frow-darts.jpg'
-					altText='ThrowFlowDarts'
-					class='w-full'
-					target='_blank'
-				/>
-
-				<ProjectCard
-					href='https://window-brain.netlify.app/'
-					heading='Window Brain'
-					subheading='作業中に使わないモニターを活用するためのサイトです．時計・BGM・天気などをウィジェットとして自由に配置し、おしゃれにカスタマイズできます．'
-					subheadingShort='使っていないモニターに時計・BGM・天気などのウィジェットを配置できるサイトです．'
-					imagePath='/src/assets/window-brain.jpg'
-					altText='Window Brain'
-					class='w-full'
-					target='_blank'
-				/>
-
-				<ProjectCard
 					href='https://valorant-point-viewer.netlify.app/'
 					heading='VALORANT Point Viewer'
 					subheading='VALORANTの各マップの定点動画をマップ上で確認できるWebサイトです。忘れがちな定点の動画をマップの座標に基づいて確認するツールとして制作しました。'
@@ -246,22 +241,23 @@ const seoDescription = `${portfolioIdentity.displayName}（${portfolioIdentity.n
 				/>
 
 				<ProjectCard
-					href='https://mahjong-yaku-visualizer.netlify.app/'
-					heading='麻雀役ビジュアライザー'
-					subheading='麻雀の役を視覚的に確認できるWebサイトです。'
-					imagePath='/src/assets/mahjong-vis.png'
-					altText='Mahjong Yaku Visualizer'
-					class='w-full'
-					target='_blank'
-				/>
-
-				<ProjectCard
 					href='https://waste-tax.netlify.app/onboarding'
 					heading='TAKUS'
 					subheading='研修で作成したサイトを普段から利用できるように模倣・再構成したサイトです．'
 					subheadingShort='研修で作成したサイトを普段使いできるように再構成しました．'
 					imagePath='/src/assets/waste-tax.jpg'
 					altText='TAKUS'
+					class='w-full'
+					target='_blank'
+				/>
+
+				<ProjectCard
+					href='https://window-brain.netlify.app/'
+					heading='Window Brain'
+					subheading='作業中に使わないモニターを活用するためのサイトです．時計・BGM・天気などをウィジェットとして自由に配置し、おしゃれにカスタマイズできます．'
+					subheadingShort='使っていないモニターに時計・BGM・天気などのウィジェットを配置できるサイトです．'
+					imagePath='/src/assets/window-brain.jpg'
+					altText='Window Brain'
 					class='w-full'
 					target='_blank'
 				/>
@@ -286,6 +282,34 @@ const seoDescription = `${portfolioIdentity.displayName}（${portfolioIdentity.n
 				/>
 
 				<ProjectCard
+					href='https://throw-frow-darts.netlify.app/'
+					heading='ThrowFlowDarts'
+					subheading='無機質になりがちな自宅でのダーツの記録を、音とデザインでゲームのように楽しく記録できるアプリです．'
+					subheadingShort='自宅でのダーツの記録を、音とデザインでゲームのように楽しめるアプリです．'
+					imagePath='/src/assets/throw-frow-darts.jpg'
+					altText='ThrowFlowDarts'
+					class='w-full'
+					target='_blank'
+				/>
+			</div>
+			<MoreProjects label="その他の制作物" count={5}>
+				<ProjectCard
+					heading="LVME"
+					subheading="生活習慣の記録とキャラクター育成。"
+					altText="LVME"
+					class='w-full'
+					href='https://lvme-app.netlify.app/' target='_blank'
+				/>
+
+				<ProjectCard
+					heading="Board Game Craft"
+					subheading="ボードゲームを制作しブラウザで遊べるツール。"
+					altText="Board Game Craft"
+					class='w-full'
+					as='div'
+				/>
+
+				<ProjectCard
 					href='https://card-pocket.netlify.app/'
 					heading='Card Pocket（デモ）'
 					subheading='持ち運びの面倒な会員証をデジタルで管理するサービスです．現在製作途中のデモサイトです．'
@@ -295,7 +319,25 @@ const seoDescription = `${portfolioIdentity.displayName}（${portfolioIdentity.n
 					class='w-full'
 					target='_blank'
 				/>
-			</div>
+
+				<ProjectCard
+					href='https://mahjong-yaku-visualizer.netlify.app/'
+					heading='麻雀役ビジュアライザー'
+					subheading='麻雀の役を視覚的に確認できるWebサイトです。'
+					imagePath='/src/assets/mahjong-vis.png'
+					altText='Mahjong Yaku Visualizer'
+					class='w-full'
+					target='_blank'
+				/>
+
+				<ProjectCard
+					heading="Way Point Map"
+					subheading="ゴルフ練習場の料金などを地図で比較。"
+					altText="Way Point Map"
+					class='w-full'
+					href='https://way-point-map.netlify.app/' target='_blank'
+				/>
+			</MoreProjects>
 		</Section>
 
 		{
