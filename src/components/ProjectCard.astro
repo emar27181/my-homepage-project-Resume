@@ -3,7 +3,7 @@ import { Image } from 'astro:assets'
 import type { ImageMetadata } from 'astro'
 import { cn } from '@/utils'
 
-// 画像は scripts/capture-project-thumbnails.mjs が撮影した src/assets/projects/<id>.jpg だけを使う。
+// 画像は src/assets/projects/<id>.jpg に一元管理する（自動撮影・匿名化済み提供画像）。
 // 撮影できていない制作物(公開URLが無い等)はアイコンのプレースホルダーを出す。
 const { as: Tag = 'a', class: className, href, id, subheading, subheadingShort, heading, altText, target } = Astro.props
 const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/projects/*.jpg')

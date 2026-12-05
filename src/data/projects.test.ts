@@ -30,6 +30,21 @@ describe('projects.json (制作物データの唯一の定義元)', () => {
 		for (const p of projects.filter((p) => !p.url)) expect((p as { note?: string }).note, p.id).toBeTruthy()
 	})
 
+	it('第三者のポートフォリオは匿名表示・リンクなし・匿名化画像のみ', () => {
+		for (const [i, id] of ['portfolio-1', 'portfolio-2'].entries()) {
+			const p = projects.find((p) => p.id === id)!
+			expect(p.url).toBeNull()
+			expect(p.ja.heading).toBe(`ポートフォリオ${i + 1}`)
+			expect(p.en.heading).toBe(`Portfolio ${i + 1}`)
+			expect(existsSync(path.join(root, `src/assets/projects/${id}.jpg`))).toBe(true)
+			for (const lang of ['ja', 'en'] as const) {
+				const card = getProjects(lang).find((x) => x.id === id)!
+				expect(card.href).toBeUndefined()
+				expect(card.as).toBe('div')
+			}
+		}
+	})
+
 	it('ja / en で同じ件数・同じ順番・同じ折りたたみ区分になる', () => {
 		const ja = getProjects('ja')
 		const en = getProjects('en')
@@ -46,8 +61,8 @@ describe('projects.json (制作物データの唯一の定義元)', () => {
 			'music-atlas',
 			'game-portfolio',
 			'portfolio',
-			'taraba-portfolio',
-			'tsu-portfolio',
+			'portfolio-1',
+			'portfolio-2',
 			'web-pattern-lab',
 			'smoke-atlas',
 			'valorant-point-viewer',
