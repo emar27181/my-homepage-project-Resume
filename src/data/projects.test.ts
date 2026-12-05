@@ -30,7 +30,7 @@ describe('projects.json (制作物データの唯一の定義元)', () => {
 		for (const p of projects.filter((p) => !p.url)) expect((p as { note?: string }).note, p.id).toBeTruthy()
 	})
 
-	it('第三者のポートフォリオは匿名表示・リンクなし・匿名化画像のみ', () => {
+	it('第三者のポートフォリオは匿名の表示名・リンクなし・提供画像あり', () => {
 		for (const [i, id] of ['portfolio-1', 'portfolio-2'].entries()) {
 			const p = projects.find((p) => p.id === id)!
 			expect(p.url).toBeNull()

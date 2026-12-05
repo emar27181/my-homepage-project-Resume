@@ -121,7 +121,7 @@
 			"heading": "Portfolio 1",
 			"subheading": "A portfolio website created for a computer architecture researcher."
 		},
-		"note": "第三者の個人情報保護のため公開先へのリンクを掲載しない。提供画像は匿名化して掲載する。"
+		"note": "紹介文・表示名は匿名、外部リンクなし。サムネイルはユーザー指定の提供画像をマスキングせず掲載する。"
 	},
 	{
 		"id": "portfolio-2",
@@ -135,7 +135,7 @@
 			"heading": "Portfolio 2",
 			"subheading": "A portfolio website created to showcase architecture and spatial design projects."
 		},
-		"note": "第三者の個人情報保護のため公開先へのリンクを掲載しない。提供画像は匿名化して掲載する。"
+		"note": "紹介文・表示名は匿名、外部リンクなし。サムネイルはユーザー指定の提供画像をマスキングせず掲載する。"
 	},
 	{
 		"id": "web-pattern-lab",
