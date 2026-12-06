@@ -2,12 +2,18 @@ import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import projects from './projects.json'
+import qr from './project-qr.generated.json'
 import { getProjects } from './projects'
 
 const root = path.resolve(__dirname, '../..')
 const captureScript = readFileSync(path.join(root, 'scripts/capture-project-thumbnails.mjs'), 'utf8')
 
 describe('projects.json (制作物データの唯一の定義元)', () => {
+	it('QRデータは公開URLのある制作物だけを正確に参照する', () => {
+		const expected = Object.fromEntries(projects.filter(p => p.url).map(p => [p.id, p.url]))
+		expect(Object.fromEntries(Object.entries(qr).map(([id, value]) => [id, value.url]))).toEqual(expected)
+	})
+
 	it('id が重複しない', () => {
 		const ids = projects.map((p) => p.id)
 		expect(new Set(ids).size).toBe(ids.length)

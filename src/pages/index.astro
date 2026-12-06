@@ -4,6 +4,7 @@ import { portfolioIdentity } from '../site.config'
 import Section from '../components/Section.astro'
 import Card from '../components/Card.astro'
 import ProjectList from '../components/ProjectList.astro'
+import ShareQrButton from '../components/ShareQrButton.astro'
 //import Label from '../components/Label.astro'
 import SkillLayout from '../components/SkillLayout.astro'
 import '../styles/app.css'
@@ -55,7 +56,10 @@ const seoDescription = `${portfolioIdentity.displayName}（${portfolioIdentity.n
 			/>
 
 			<div class='flex flex-col items-center gap-y-4'>
-				<h1 class='text-center text-3xl font-bold'>{portfolioIdentity.displayName}</h1>
+				<div class='flex items-center gap-2'>
+					<h1 class='text-center text-3xl font-bold'>{portfolioIdentity.displayName}</h1>
+					<ShareQrButton projectId='portfolio' heading={portfolioIdentity.displayName} class='shadow-none' />
+				</div>
 			</div>
 		</section>
 
@@ -75,7 +79,7 @@ const seoDescription = `${portfolioIdentity.displayName}（${portfolioIdentity.n
 				からご覧いただけます。
 				<br />
 				<span class='text-xs text-muted-foreground/60'
-					>最終更新: 2026年12月4日 / このサイトは <a
+					>最終更新: 2026年12月6日 / このサイトは <a
 						class='underline transition-colors hover:text-muted-foreground'
 						href='https://claude.ai/code'
 						target='_blank'
