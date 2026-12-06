@@ -4,12 +4,13 @@
 // matches exactly, instead of each caller guessing padding/font size.
 import { cn } from '@/utils'
 
-const { as: Tag = 'button', href, class: className, ...rest } = Astro.props
+const { as: Tag = 'button', href, class: className, variant = 'framed', ...rest } = Astro.props
 ---
 
 <Tag
 	class={cn(
-		'relative flex h-8 w-8 flex-none items-center justify-center rounded-md border border-border text-xs font-medium transition-all hover:bg-border',
+		'relative flex flex-none items-center justify-center rounded-md text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2',
+		variant === 'compact' ? 'h-9 w-9 border-0 bg-transparent p-0 text-muted-foreground shadow-none hover:text-foreground' : 'h-8 w-8 border border-border hover:bg-border',
 		className
 	)}
 	href={Tag === 'a' ? href : undefined}

@@ -29,6 +29,7 @@ const labels = en ? {heading:'Share with QR code',close:'Close',scan:'Scan with 
 	.share-qr-dialog { width: min(92vw, 24rem); max-height: 92dvh; overflow-y: auto; }
 </style>
 <script>
+	import { copyLink } from '../utils/copyLink'
 	const dialog = document.querySelector<HTMLDialogElement>('#share-qr-dialog')
 	if (dialog) {
 		const heading = dialog.querySelector<HTMLElement>('#share-qr-heading')!
@@ -58,8 +59,8 @@ const labels = en ? {heading:'Share with QR code',close:'Close',scan:'Scan with 
 		dialog.addEventListener('close', () => { trigger?.focus(); trigger = null })
 		url.addEventListener('click', () => url.select())
 		copy.addEventListener('click', async () => {
-			try { await navigator.clipboard.writeText(url.value); status.textContent = copy.dataset.copied ?? '' }
-			catch { url.focus(); url.select(); status.textContent = copy.dataset.fallback ?? '' }
+			if (await copyLink(url.value)) status.textContent = copy.dataset.copied ?? ''
+			else { url.focus(); url.select(); status.textContent = copy.dataset.fallback ?? '' }
 		})
 		nativeShare.addEventListener('click', async () => {
 			try { await navigator.share({title:heading.textContent ?? '', url:url.value}) }

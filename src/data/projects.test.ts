@@ -14,6 +14,14 @@ describe('projects.json (制作物データの唯一の定義元)', () => {
 		expect(Object.fromEntries(Object.entries(qr).map(([id, value]) => [id, value.url]))).toEqual(expected)
 	})
 
+	it('共有操作は制作物カードに限定し、プロフィール見出しに置かない', () => {
+		const read = (file: string) => readFileSync(path.join(root, file), 'utf8')
+		for (const page of ['src/pages/index.astro', 'src/pages/en/index.astro']) expect(read(page)).not.toMatch(/ShareQrButton|ProjectShareActions/)
+		const card = read('src/components/ProjectCard.astro')
+		expect(card.indexOf('<ProjectShareActions')).toBeGreaterThan(card.indexOf('</Tag>'))
+		expect(read('src/components/ProjectShareActions.astro')).toContain('data-project-copy={url}')
+	})
+
 	it('id が重複しない', () => {
 		const ids = projects.map((p) => p.id)
 		expect(new Set(ids).size).toBe(ids.length)

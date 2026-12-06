@@ -1,0 +1,40 @@
+---
+import IconButton from './IconButton.astro'
+import ShareQrButton from './ShareQrButton.astro'
+import { getLanguageFromPath } from '../utils/i18n'
+import projects from '../data/projects.json'
+
+interface Props { projectId: string; heading: string }
+const { projectId, heading } = Astro.props
+const en = getLanguageFromPath(Astro.url.pathname) === 'en'
+const url = projects.find(p => p.id === projectId)?.url
+const labels = en ? {copy:'Copy link',copied:'Copied',failed:'Copy failed'} : {copy:'リンクをコピー',copied:'コピー済み',failed:'コピー失敗'}
+const copyLabel = en ? `Copy link for ${heading}` : `${heading}のリンクをコピー`
+---
+{url && (
+	<div class='flex items-center justify-end gap-0.5' data-project-share-actions>
+		<span class='mr-auto min-w-0 text-xs text-muted-foreground' role='status' aria-live='polite' data-copy-feedback></span>
+		<ShareQrButton projectId={projectId} heading={heading} />
+		<IconButton type='button' variant='compact' title={labels.copy} aria-label={copyLabel}
+			data-project-copy={url} data-copied={labels.copied} data-failed={labels.failed}>
+			<svg xmlns='http://www.w3.org/2000/svg' class='h-4 w-4' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'>
+				<rect x='8' y='8' width='12' height='12' rx='2'/><path d='M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2'/>
+			</svg>
+		</IconButton>
+	</div>
+)}
+<script>
+	import { copyLink } from '../utils/copyLink'
+	const timers = new WeakMap<HTMLElement, ReturnType<typeof setTimeout>>()
+	document.addEventListener('click', async event => {
+		const button = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('[data-project-copy]') : null
+		if (!button) return
+		const feedback = button.closest('[data-project-share-actions]')?.querySelector<HTMLElement>('[data-copy-feedback]')
+		const ok = await copyLink(button.dataset.projectCopy ?? '')
+		if (!feedback) return
+		const timer = timers.get(feedback)
+		if (timer) clearTimeout(timer)
+		feedback.textContent = ok ? button.dataset.copied ?? '' : button.dataset.failed ?? ''
+		timers.set(feedback, setTimeout(() => { feedback.textContent = ''; timers.delete(feedback) }, 2500))
+	})
+</script>
