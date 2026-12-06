@@ -121,7 +121,7 @@
 			"heading": "Portfolio 1",
 			"subheading": "A portfolio website created for a computer architecture researcher."
 		},
-		"note": "紹介文・表示名は匿名、外部リンクなし。公開画面をPC幅で撮影したユーザー指定のサムネイルを掲載する。"
+		"note": "紹介文・表示名は匿名、外部リンクなし。PC幅の撮影画像の氏名（日本語・英字・かな・サイドバー）に不可逆モザイクを施す。"
 	},
 	{
 		"id": "portfolio-2",
