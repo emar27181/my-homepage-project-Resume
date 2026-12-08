@@ -94,3 +94,7 @@
 - 公開URLを持つ制作物カードの説明文下部右側に、小さなQR・リンクコピーのアイコンボタンのみを置く。枠線・背景・影なし、16pxアイコン・36px操作領域を共通 `IconButton` の compact variant で一元管理する。カード本体のリンクと入れ子にしない。匿名・リンクなしのカードには表示しない。
 - ページ冒頭のプロフィール名にはQRを置かない。このサイト自身のQRは制作物のポートフォリオ紹介カードから共有する。`ProjectShareActions` と `ShareQrDialog` を共通化し、直接コピーとモーダル内のコピーは同じ `copyLink` を利用する。外部QRサービスを使わない。
 - QRデータは `src/data/projects.json` から `python scripts/generate-project-qr.py` で生成し、URL変更時は同時更新する。ビルド時に対応関係を検証する。
+
+## リリース前CI
+
+- GitHub Actions の Release CI は develop → main のリリースPRだけで単体テスト（npm test）を実行する。通常のdevelop pushや機能ブランチでは実行しない。ビルドは既存Netlifyプレビューの成功を確認し、重複ビルドを避ける。両方成功してからmainへマージする。
