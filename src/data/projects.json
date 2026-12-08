@@ -110,32 +110,32 @@
 		}
 	},
 	{
-		"id": "taraba-portfolio",
+		"id": "portfolio-1",
 		"url": null,
 		"collection": "featured",
 		"ja": {
-			"heading": "Taraba Portfolio",
-			"subheading": "研究者・博士課程学生向けのポートフォリオサイト。"
+			"heading": "ポートフォリオ1",
+			"subheading": "計算機アーキテクチャの研究者向けに制作したポートフォリオサイト。"
 		},
 		"en": {
-			"heading": "Taraba Portfolio",
-			"subheading": "A portfolio website for researchers and doctoral students."
+			"heading": "Portfolio 1",
+			"subheading": "A portfolio website created for a computer architecture researcher."
 		},
-		"note": "公開先 aihara-yasuto-portfolio.netlify.app は第三者個人のサイト。本人の掲載許可を確認できるまでリンク・撮影しない(2026-12-04)"
+		"note": "紹介文・表示名は匿名、外部リンクなし。PC幅の撮影画像の氏名（日本語・英字・かな・サイドバー）だけを周囲の背景色で塗りつぶす。"
 	},
 	{
-		"id": "tsu-portfolio",
+		"id": "portfolio-2",
 		"url": null,
 		"collection": "featured",
 		"ja": {
-			"heading": "TSU Portfolio",
-			"subheading": "建築系大学院生向けの作品・経歴紹介サイト。"
+			"heading": "ポートフォリオ2",
+			"subheading": "建築設計・空間デザインの作品紹介向けに制作したポートフォリオサイト。"
 		},
 		"en": {
-			"heading": "TSU Portfolio",
-			"subheading": "An architecture portfolio for a graduate student."
+			"heading": "Portfolio 2",
+			"subheading": "A portfolio website created to showcase architecture and spatial design projects."
 		},
-		"note": "公開先・掲載許可とも未確認。リポジトリ名・URLが分からず撮影不可(2026-12-04)"
+		"note": "紹介文・表示名は匿名、外部リンクなし。公開画面をPC幅で撮影したユーザー指定のサムネイルを掲載する。"
 	},
 	{
 		"id": "web-pattern-lab",

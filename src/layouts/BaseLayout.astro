@@ -4,6 +4,7 @@ import type { SiteMeta } from '@/types'
 import BaseHead from '@/components/BaseHead.astro'
 import Footer from '@/components/layout/Footer.astro'
 import Header from '@/components/layout/Header.astro'
+import ShareQrDialog from '@/components/ShareQrDialog.astro'
 import ThemeProvider from '@/components/ThemeProvider.astro'
 
 import { portfolioIdentity, siteConfig } from '@/site-config'
@@ -64,6 +65,7 @@ const personSchema = {
 			<slot />
 			<Footer />
 		</main>
+		<ShareQrDialog />
 	</body>
 <script>
 	// Skill popup

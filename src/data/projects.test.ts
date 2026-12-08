@@ -2,12 +2,26 @@ import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import projects from './projects.json'
+import qr from './project-qr.generated.json'
 import { getProjects } from './projects'
 
 const root = path.resolve(__dirname, '../..')
 const captureScript = readFileSync(path.join(root, 'scripts/capture-project-thumbnails.mjs'), 'utf8')
 
 describe('projects.json (制作物データの唯一の定義元)', () => {
+	it('QRデータは公開URLのある制作物だけを正確に参照する', () => {
+		const expected = Object.fromEntries(projects.filter(p => p.url).map(p => [p.id, p.url]))
+		expect(Object.fromEntries(Object.entries(qr).map(([id, value]) => [id, value.url]))).toEqual(expected)
+	})
+
+	it('共有操作は制作物カードに限定し、プロフィール見出しに置かない', () => {
+		const read = (file: string) => readFileSync(path.join(root, file), 'utf8')
+		for (const page of ['src/pages/index.astro', 'src/pages/en/index.astro']) expect(read(page)).not.toMatch(/ShareQrButton|ProjectShareActions/)
+		const card = read('src/components/ProjectCard.astro')
+		expect(card.indexOf('<ProjectShareActions')).toBeGreaterThan(card.indexOf('</Tag>'))
+		expect(read('src/components/ProjectShareActions.astro')).toContain('data-project-copy={url}')
+	})
+
 	it('id が重複しない', () => {
 		const ids = projects.map((p) => p.id)
 		expect(new Set(ids).size).toBe(ids.length)
@@ -30,6 +44,21 @@ describe('projects.json (制作物データの唯一の定義元)', () => {
 		for (const p of projects.filter((p) => !p.url)) expect((p as { note?: string }).note, p.id).toBeTruthy()
 	})
 
+	it('第三者のポートフォリオは匿名の表示名・リンクなし・提供画像あり', () => {
+		for (const [i, id] of ['portfolio-1', 'portfolio-2'].entries()) {
+			const p = projects.find((p) => p.id === id)!
+			expect(p.url).toBeNull()
+			expect(p.ja.heading).toBe(`ポートフォリオ${i + 1}`)
+			expect(p.en.heading).toBe(`Portfolio ${i + 1}`)
+			expect(existsSync(path.join(root, `src/assets/projects/${id}.jpg`))).toBe(true)
+			for (const lang of ['ja', 'en'] as const) {
+				const card = getProjects(lang).find((x) => x.id === id)!
+				expect(card.href).toBeUndefined()
+				expect(card.as).toBe('div')
+			}
+		}
+	})
+
 	it('ja / en で同じ件数・同じ順番・同じ折りたたみ区分になる', () => {
 		const ja = getProjects('ja')
 		const en = getProjects('en')
@@ -46,8 +75,8 @@ describe('projects.json (制作物データの唯一の定義元)', () => {
 			'music-atlas',
 			'game-portfolio',
 			'portfolio',
-			'taraba-portfolio',
-			'tsu-portfolio',
+			'portfolio-1',
+			'portfolio-2',
 			'web-pattern-lab',
 			'smoke-atlas',
 			'valorant-point-viewer',
