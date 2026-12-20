@@ -3,6 +3,8 @@
 // 配列の順番がそのまま掲載順、collection が featured(常に表示) / more(折りたたみ) を決める。
 import ProjectCard from './ProjectCard.astro'
 import MoreProjects from './MoreProjects.astro'
+import WorksLauncher from './WorksLauncher.astro'
+import { worksLauncher } from '../data/works-launcher'
 import { getProjects } from '../data/projects'
 import type { Language } from '../utils/i18n'
 
@@ -16,6 +18,8 @@ const featured = projects.filter((p) => p.collection === 'featured')
 const more = projects.filter((p) => p.collection === 'more')
 ---
 
+<WorksLauncher {lang} />
+<h3 class='text-sm font-medium text-muted-foreground'>{worksLauncher.copy[lang].list}</h3>
 <div class='grid grid-cols-2 gap-2 sm:gap-3'>
 	{featured.map((p) => <ProjectCard {...p} class='w-full' />)}
 </div>

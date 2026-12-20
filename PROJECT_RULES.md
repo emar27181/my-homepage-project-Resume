@@ -98,3 +98,7 @@
 ## リリース前CI
 
 - GitHub Actions の Release CI は develop → main のリリースPRだけで単体テスト（npm test）を実行する。通常のdevelop pushや機能ブランチでは実行しない。ビルドは既存Netlifyプレビューの成功を確認し、重複ビルドを避ける。両方成功してからmainへマージする。
+
+## Interactive Works（2026-12-20）
+- 日英v1共通のProjectList先頭にWorksLauncherを配置。既存の作品カード・順序・匿名化規則は変更しない。WebOS本体のiframeを使い、アプリ順序をコピーしない。接続先と日英文言はsrc/data/works-launcher.tsで管理。
+- モバイル縦長、PC横長。別タブ導線を常設し、遅延読み込みと再帰埋め込み防止を行う。公開ホストのiframe許可・最新配信は別途検証。許可ヘッダーや他サイトのセキュリティ設定は変更しない。

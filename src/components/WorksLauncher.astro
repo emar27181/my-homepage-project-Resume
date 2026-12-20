@@ -1,0 +1,78 @@
+---
+import { worksLauncher } from '../data/works-launcher'
+import type { Language } from '../utils/i18n'
+interface Props { lang: Language }
+const { lang } = Astro.props
+const copy = worksLauncher.copy[lang]
+---
+<article class='works-launcher rounded-lg bg-muted p-3 sm:p-4' data-works-launcher>
+  <header class='flex flex-wrap items-start justify-between gap-2'>
+    <div class='min-w-0'>
+      <h3 class='text-base font-semibold'>{copy.title}</h3>
+      <p class='text-sm text-muted-foreground'>{copy.description}</p>
+    </div>
+    <a class='inline-flex min-h-11 items-center gap-1 text-sm underline underline-offset-4' href={worksLauncher.url} target='_blank' rel='noopener noreferrer'>
+      {copy.open}<span aria-hidden='true'>↗</span>
+    </a>
+  </header>
+  <div class='works-launcher-frame' data-launcher-frame hidden>
+    <iframe
+      data-launcher-src={worksLauncher.url}
+      title={copy.title}
+      loading='lazy'
+      referrerpolicy='strict-origin-when-cross-origin'
+      sandbox='allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads'
+      allow='fullscreen'
+      allowfullscreen
+    ></iframe>
+  </div>
+  <p class='text-xs text-muted-foreground' data-launcher-note>{copy.fallback}</p>
+  <p class='text-xs text-muted-foreground' data-launcher-nested hidden>{copy.nested}</p>
+</article>
+<script>
+  // Avoid a portfolio → launcher → portfolio recursive frame. The external
+  // link remains usable even when JavaScript or third-party framing is blocked.
+  function mountWorksLaunchers() {
+    document.querySelectorAll<HTMLElement>('[data-works-launcher]').forEach(root => {
+      if (root.dataset.bound) return
+      root.dataset.bound = 'true'
+      const frame = root.querySelector<HTMLIFrameElement>('iframe[data-launcher-src]')
+      const shell = root.querySelector<HTMLElement>('[data-launcher-frame]')
+      if (!frame || !shell) return
+      if (window.self !== window.top) {
+        const nested = root.querySelector<HTMLElement>('[data-launcher-nested]')
+        const note = root.querySelector<HTMLElement>('[data-launcher-note]')
+        if (nested) nested.hidden = false
+        if (note) note.hidden = true
+        return
+      }
+      const src = frame.dataset.launcherSrc
+      if (!src) return
+      shell.hidden = false
+      frame.src = src
+    })
+  }
+  mountWorksLaunchers()
+  document.addEventListener('astro:page-load', mountWorksLaunchers)
+</script>
+<style>
+  .works-launcher { display: grid; gap: .75rem; min-width: 0; }
+  .works-launcher-frame {
+    width: min(100%, 390px);
+    aspect-ratio: 390 / 844;
+    margin-inline: auto;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    background: hsl(var(--card));
+  }
+  .works-launcher-frame[hidden] { display: none; }
+  .works-launcher-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+  @media (min-width: 768px) {
+    .works-launcher-frame {
+      width: 100%;
+      aspect-ratio: auto;
+      height: clamp(400px, 52vw, 520px);
+      border-radius: var(--radius);
+    }
+  }
+</style>
